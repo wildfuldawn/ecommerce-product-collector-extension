@@ -1,0 +1,49 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://uland.taobao.com/"
+        },
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://uland.taobao.com"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||h5api.m.taobao.com/",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://re.m.jd.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||re.jd.com/",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  }
+]

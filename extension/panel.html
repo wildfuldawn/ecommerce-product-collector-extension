@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电商商品采集助手</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">商</div>
+      <div>
+        <h1>电商商品采集助手</h1>
+        <p class="sub">京东 · 淘宝 · 带图 Excel 导出</p>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button id="btnOpenTab" class="ghost sm" type="button" title="在新标签页以宽屏模式打开">大窗</button>
+    </div>
+  </header>
+
+  <section id="tab-products" class="pane active">
+    <div class="card">
+      <div class="field">
+        <label for="prodKw">搜索关键词（多个用英文逗号分隔）</label>
+        <input id="prodKw" type="text" value="纸巾" placeholder="如：纸巾,有线耳机">
+      </div>
+      <div class="field">
+        <label>采集平台</label>
+        <div class="chips">
+          <label class="chip"><input id="chkJd" type="checkbox" checked> 京东（免登录）</label>
+          <label class="chip"><input id="chkTb" type="checkbox"> 淘宝</label>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="hint">淘宝状态：<b id="tbCookieState">检测中…</b></span>
+        <div>
+          <button id="btnTbRefresh" type="button" class="ghost xs">刷新状态</button>
+          <button id="btnTbLogin" type="button" class="ghost xs">打开淘宝登录</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="prodImgMode">图片导出方式</label>
+        <select id="prodImgMode">
+          <option value="embed" selected>Excel 内嵌商品首图</option>
+          <option value="link">仅保存图片链接</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button id="btnProdStart" type="button" class="primary">开始采集</button>
+        <button id="btnProdXlsx" type="button" class="ghost" disabled>导出 Excel</button>
+        <button id="btnProdCsv" type="button" class="ghost" disabled>导出 CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span>采集结果</span>
+        <span id="prodCount" class="badge">0 条</span>
+      </div>
+      <div id="prodLog" class="log"></div>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="lib/panel.js"></script>
+</body>
+</html>
